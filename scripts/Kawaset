@@ -34,7 +34,7 @@ SoundMGd="${BASE_URL}/sound/Moesound_MGd.tar.gz"
 
 # ====== Firefox UI Auto-Config ======
 fix_firefox_titlebar() {
-    echo -e "${COL_CYAN}[*] Configuring Firefox UI for Kawaiintu...${COL_RESET}"
+    echo -e "${COL_CYAN}[*] Kawaiintu向けにFirefoxのUIを設定しています...${COL_RESET}"
     REAL_USER=${SUDO_USER:-$USER}
     USER_HOME=$(eval echo ~$REAL_USER)
     
@@ -64,170 +64,170 @@ fix_firefox_titlebar() {
 menu() {
 clear
 echo -e $COL_GREEN" ------------------------------------------------------------------------------"
-echo -e "$COL_GREEN                    Kawaiintu Setting Helper for 26.04Lts"
+echo -e "$COL_GREEN                    Kawaiintu 設定ヘルパー (Ubuntu 26.04 LTS向け)"
 echo -e $COL_GREEN" ------------------------------------------------------------------------------"$COL_RESET
-PS3='Please enter your choice: '
-options=( 'base setting(Do first!)'
-          'set theme Pink'
-          'set theme Blue'
-          'set theme Cyan'
-          'set theme Green'
-          'set theme Lime'
-          'set theme Orange'
-          'set theme Purple'
-          'set theme Red'
-          'set theme Rose'
-          'remove Kawaiintu-theme'
-          'set Kawaiintu-Icons'
-          'remove Kawaiintu-Icons'
-          'set Kawaiintu-spinner plymouth'
-          'remove Kawaiintu-spinner plymouth'
-          'set Kawaiintu Wallpaper'
-          'remove Kawaiintu Wallpaper'
-          'firefox to deb package'
-          'firefox to snap package'
-          'add nemo'
-          'remove nemo'
-          'add thunar'
-          'remove thunar'
-          'add parole(Video Player)'
-          'remove parole(Video Player)'
-          'add tilix'
-          'remove tilix'
-          'add gedit'
-          'remove gedit'
-          'set Moesound_iori'
-          'set Moesound_maid_iori'
-          'set Moesound_SF_iori'
-          'set Moesound_MGd'
-          'remove Moesound'
-          'quit')
+PS3='番号を選択してください: '
+options=( '基本設定 (最初に実行！)'
+          'テーマ適用: Pink'
+          'テーマ適用: Blue'
+          'テーマ適用: Cyan'
+          'テーマ適用: Green'
+          'テーマ適用: Lime'
+          'テーマ適用: Orange'
+          'テーマ適用: Purple'
+          'テーマ適用: Red'
+          'テーマ適用: Rose'
+          'Kawaiintu テーマの削除'
+          'Kawaiintu アイコンの適用'
+          'Kawaiintu アイコンの削除'
+          '起動画面(Plymouth)の適用'
+          '起動画面(Plymouth)の削除'
+          'Kawaiintu 壁紙の適用'
+          'Kawaiintu 壁紙の削除'
+          'FirefoxをDeb版へ変更'
+          'FirefoxをSnap版へ戻す'
+          'Nemo の追加'
+          'Nemo の削除'
+          'Thunar の追加'
+          'Thunar の削除'
+          'Parole (動画プレイヤー) の追加'
+          'Parole の削除'
+          'Tilix の追加'
+          'Tilix の削除'
+          'Gedit の追加'
+          'Gedit の削除'
+          'システム音適用: 伊織'
+          'システム音適用: メイド伊織'
+          'システム音適用: SF伊織'
+          'システム音適用: MGd'
+          'システム音の削除'
+          '終了')
 
 select opt in "${options[@]}"
 do
   case $opt in
-    "base setting(Do first!)")
+    "基本設定 (最初に実行！)")
       /bin/bash ./install-GSM;
       break
     ;;
-    "set theme Pink")
+    "テーマ適用: Pink")
       /bin/bash ./set-theme $ThemePink ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Blue")
+    "テーマ適用: Blue")
       /bin/bash ./set-theme $ThemeBlue ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Cyan")
+    "テーマ適用: Cyan")
       /bin/bash ./set-theme $ThemeCyan ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Green")
+    "テーマ適用: Green")
       /bin/bash ./set-theme $ThemeGreen ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Lime")
+    "テーマ適用: Lime")
       /bin/bash ./set-theme $ThemeLime ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Orange")
+    "テーマ適用: Orange")
       /bin/bash ./set-theme $ThemeOrange ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Purple")
+    "テーマ適用: Purple")
       /bin/bash ./set-theme $ThemePurple ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Red")
+    "テーマ適用: Red")
       /bin/bash ./set-theme $ThemeRed ;
       fix_firefox_titlebar ;
       break
     ;;
-    "set theme Rose")
+    "テーマ適用: Rose")
       /bin/bash ./set-theme $ThemeRose ;
       fix_firefox_titlebar ;
       break
     ;;
-    "remove Kawaiintu-theme")
+    "Kawaiintu テーマの削除")
       /bin/bash ./theme2defalt ;
       break
     ;;
-    "set Kawaiintu-Icons")
+    "Kawaiintu アイコンの適用")
       /bin/bash ./iconmanager install ;
       break
     ;;
-    "remove Kawaiintu-Icons")
+    "Kawaiintu アイコンの削除")
       /bin/bash ./iconmanager remove ;
       break
     ;;
-    "set Kawaiintu-spinner plymouth")
+    "起動画面(Plymouth)の適用")
       /bin/bash ./set-plymouth ;
       break
     ;;
-    "remove Kawaiintu-spinner plymouth")
+    "起動画面(Plymouth)の削除")
       /bin/bash ./plymouth2default ;
       break
     ;;
-    "set Kawaiintu Wallpaper")
+    "Kawaiintu 壁紙の適用")
       /bin/bash ./wallmanager install ;
       break
     ;;
-    "remove Kawaiintu Wallpaper")
+    "Kawaiintu 壁紙の削除")
       /bin/bash ./wallmanager remove ;
       break
     ;;
-    "firefox to deb package")
+    "FirefoxをDeb版へ変更")
       /bin/bash ./firefox2deb ;
       fix_firefox_titlebar ;
       break
     ;;
-    "firefox to snap package")
+    "FirefoxをSnap版へ戻す")
       /bin/bash ./firefox2snap ;
       fix_firefox_titlebar ;
       break
     ;;
-    "add nemo")
+    "Nemo の追加")
       /bin/bash ./addnemo;
       break
     ;;
-    "remove nemo")
+    "Nemo の削除")
       /bin/bash ./removenemo ;
       break
     ;;
-    "add thunar")
+    "Thunar の追加")
       /bin/bash ./addthunar;
       break
     ;;
-    "remove thunar")
+    "Thunar の削除")
       /bin/bash ./removethunar ;
       break
     ;;
-    "add parole(Video Player)")
+    "Parole (動画プレイヤー) の追加")
       /bin/bash ./addparole;
       break
     ;;
-    "remove parole(Video Player)")
+    "Parole の削除")
       /bin/bash ./removeparole ;
       break
     ;;
-    "add tilix")
+    "Tilix の追加")
       /bin/bash ./addtilix ;
       break
     ;;
-    "remove tilix")
+    "Tilix の削除")
       # Check if dependencies (Nemo/Thunar) exist before removing Tilix
       if command -v nemo >/dev/null 2>&1 || command -v thunar >/dev/null 2>&1; then
-          echo -e "\n${COL_RED}[!] Error: Cannot remove Tilix right now.${COL_RESET}"
-          echo -e "${COL_YELLOW}Nemo or Thunar is currently installed and depends on Tilix for terminal functions.${COL_RESET}"
-          echo -e "${COL_YELLOW}Please remove them explicitly from the menu first before removing Tilix.${COL_RESET}\n"
-          echo -n "Hit Any Key to return to menu: "
+          echo -e "\n${COL_RED}[!] エラー: 現在 Tilix は削除できません。${COL_RESET}"
+          echo -e "${COL_YELLOW}Nemo または Thunar がインストールされており、ターミナル機能として Tilix に依存しています。${COL_RESET}"
+          echo -e "${COL_YELLOW}先にメニューからそれらのファイルマネージャーを削除してから、Tilix を削除してください。${COL_RESET}\n"
+          echo -n "何かキーを押すとメニューに戻ります: "
           read -r -n 1 -s answer
           echo ""
       else
@@ -235,17 +235,17 @@ do
       fi
       break
     ;;
-    "add gedit")
+    "Gedit の追加")
       /bin/bash ./addgedit ;
       break
     ;;
-    "remove gedit")
+    "Gedit の削除")
       # Check if dependencies (Nemo/Thunar) exist before removing Gedit
       if command -v nemo >/dev/null 2>&1 || command -v thunar >/dev/null 2>&1; then
-          echo -e "\n${COL_RED}[!] Error: Cannot remove Gedit right now.${COL_RESET}"
-          echo -e "${COL_YELLOW}Nemo or Thunar is currently installed and depends on Gedit for text editing.${COL_RESET}"
-          echo -e "${COL_YELLOW}Please remove them explicitly from the menu first before removing Gedit.${COL_RESET}\n"
-          echo -n "Hit Any Key to return to menu: "
+          echo -e "\n${COL_RED}[!] エラー: 現在 Gedit は削除できません。${COL_RESET}"
+          echo -e "${COL_YELLOW}Nemo または Thunar がインストールされており、テキスト編集機能として Gedit に依存しています。${COL_RESET}"
+          echo -e "${COL_YELLOW}先にメニューからそれらのファイルマネージャーを削除してから、Gedit を削除してください。${COL_RESET}\n"
+          echo -n "何かキーを押すとメニューに戻ります: "
           read -r -n 1 -s answer
           echo ""
       else
@@ -253,36 +253,36 @@ do
       fi
       break
     ;;
-    "set Moesound_iori")
+    "システム音適用: 伊織")
       /bin/bash ./setsound $Soundiori ;
       /bin/bash ./loginsound install ;
       break
     ;;
-    "set Moesound_maid_iori")
+    "システム音適用: メイド伊織")
       /bin/bash ./setsound $Soundmaid_iori ;
       /bin/bash ./loginsound install ;
       break
     ;;
-    "set Moesound_SF_iori")
+    "システム音適用: SF伊織")
       /bin/bash ./setsound $SoundSF_iori ;
       /bin/bash ./loginsound install ;
       break
     ;;
-    "set Moesound_MGd")
+    "システム音適用: MGd")
       /bin/bash ./setsound $SoundMGd ;
       /bin/bash ./loginsound install ;
       break
     ;;
-    "remove Moesound")
+    "システム音の削除")
       /bin/bash ./removesound ;
       /bin/bash ./loginsound remove ;
       break
     ;;
-    "quit")
+    "終了")
       exit 0
     ;;
     *)
-      echo "invalid option $REPLY"
+      echo "無効な選択です: $REPLY"
       break
     ;;
   esac

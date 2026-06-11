@@ -25,10 +25,10 @@ askyn() {
 }
 
 echo -e "\x1b[36;01m=========================================\x1b[39;49;00m"
-echo -e "\x1b[36;01m        Installing Kawaiintu Theme       \x1b[39;49;00m"
+echo -e "\x1b[36;01m         Installing Kawaiintu Theme        \x1b[39;49;00m"
 echo -e "\x1b[36;01m=========================================\x1b[39;49;00m"
 
-# 0. Preparation: Install dependencies and create necessary directories
+# 0. Preparation
 echo ">> Preparing environment and installing dependencies..."
 mkdir -p ~/.themes
 sudo apt update >/dev/null 2>&1
@@ -61,14 +61,20 @@ else
 fi
 
 # ---------------------------------------------------------
-# 3.5. Hide Ubuntu Logo on Login Screen
+# 3.5. Hide Ubuntu Logo on Login Screen (1px Transparent Watermark method)
 # ---------------------------------------------------------
-echo ">> Hiding Ubuntu logo on login screen..."
+echo ">> Applying transparent watermark to hide login logo..."
+TRANS_LOGO="/usr/share/pixmaps/transparent_1px.png"
+if [ ! -f "$TRANS_LOGO" ]; then
+    # 1x1 透明PNGをbase64から生成
+    echo "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" | base64 -d | sudo tee "$TRANS_LOGO" >/dev/null
+fi
+
 sudo mkdir -p /etc/dconf/db/gdm.d
-cat << 'EOF' | sudo tee /etc/dconf/db/gdm.d/99-kawaiintu-hide-logo >/dev/null
+cat << EOF | sudo tee /etc/dconf/db/gdm.d/99-kawaiintu-hide-logo >/dev/null
 [org/gnome/login-screen]
-logo=''
-fallback-logo=''
+logo='$TRANS_LOGO'
+fallback-logo='$TRANS_LOGO'
 EOF
 sudo dconf update
 
