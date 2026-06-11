@@ -1,0 +1,82 @@
+#!/bin/bash
+# Kawaiintu Icon Manager
+
+COMMAND="$1"
+TEMP_DIR="Kawaiintu.temp"
+
+# [Fix] Corrected URL to uppercase Icon
+ICON_URL="https://raw.githubusercontent.com/mifjpn/Kawaiintu-yet-another-moebuntu-MifjpnsOriginal/main/Icon/KawaiintuIcon.tar.xz"
+ICON_ARCHIVE="KawaiintuIcon.tar.xz"
+
+# Get the execution user and their D-Bus session address
+TARGET_USER="${SUDO_USER:-$USER}"
+TARGET_UID=$(id -u "$TARGET_USER")
+DBUS_ENV="DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${TARGET_UID}/bus"
+
+echo -e "\x1b[36;01m=========================================\x1b[39;49;00m"
+echo -e "\x1b[36;01m          Kawaiintu Icon Manager         \x1b[39;49;00m"
+echo -e "\x1b[36;01m=========================================\x1b[39;49;00m"
+
+if [ "$COMMAND" = "install" ]; then
+    # Check if curl is installed, install if missing
+    if ! command -v curl >/dev/null 2>&1; then
+        echo ">> curl is not installed. Installing curl..."
+        sudo apt update && sudo apt install -y curl
+    fi
+
+    echo ">> Creating temporary directory ($TEMP_DIR)..."
+    mkdir -p "$TEMP_DIR/KawaiintuIcon"
+
+    echo ">> Downloading $ICON_ARCHIVE..."
+    # [Fix] Added -f to stop on 404 errors and show error output
+    if ! curl -fL "$ICON_URL" -o "$TEMP_DIR/$ICON_ARCHIVE"; then
+        echo ">> Error: Failed to download the icon archive. Please check the URL or network."
+        rm -rf "$TEMP_DIR"
+        exit 1
+    fi
+
+    echo ">> Extracting icons..."
+    # [Fix] Show extraction errors as well
+    if ! tar -Jxf "$TEMP_DIR/$ICON_ARCHIVE" -C "$TEMP_DIR/KawaiintuIcon"; then
+        echo ">> Error: Failed to extract the archive. The file might be corrupted."
+        rm -rf "$TEMP_DIR"
+        exit 1
+    fi
+
+    ICON_DIR_NAME="KawaiintuIcon"
+
+    if [ ! -f "$TEMP_DIR/$ICON_DIR_NAME/index.theme" ]; then
+        echo ">> Error: Failed to detect index.theme in the extracted files."
+        rm -rf "$TEMP_DIR"
+        exit 1
+    fi
+
+    echo ">> Copying $ICON_DIR_NAME to /usr/share/icons..."
+    sudo cp -R "$TEMP_DIR/$ICON_DIR_NAME" /usr/share/icons/
+
+    echo ">> Setting icon theme to $ICON_DIR_NAME..."
+    sudo -u "$TARGET_USER" env "$DBUS_ENV" dconf write /org/gnome/desktop/interface/icon-theme "'$ICON_DIR_NAME'" 2>/dev/null || \
+    sudo -u "$TARGET_USER" env "$DBUS_ENV" gsettings set org.gnome.desktop.interface icon-theme "$ICON_DIR_NAME"
+
+    echo ">> Installation complete."
+
+    echo ">> Cleaning up temporary files..."
+    rm -rf "$TEMP_DIR"
+
+elif [ "$COMMAND" = "remove" ]; then
+    echo ">> Restoring default Ubuntu icons (Yaru)..."
+    sudo -u "$TARGET_USER" env "$DBUS_ENV" dconf write /org/gnome/desktop/interface/icon-theme "'Yaru'" 2>/dev/null || \
+    sudo -u "$TARGET_USER" env "$DBUS_ENV" gsettings set org.gnome.desktop.interface icon-theme "Yaru"
+
+    echo ">> Removing Kawaiintu icons from system..."
+    sudo rm -rf /usr/share/icons/Kawaiintu* /usr/share/icons/kawaiintu*
+
+    echo ">> Removal complete."
+else
+    echo ">> Usage: ./iconmanager [install|remove]"
+fi
+
+echo ""
+echo -n "Hit Any Key to return to menu: "
+read -r -n 1 -s answer
+echo ""
